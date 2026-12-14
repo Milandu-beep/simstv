@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { FileText, Film, LayoutDashboard, LogOut, Mail, PenSquare, Tv } from "lucide-react";
+import { Contact, FileText, Film, LayoutDashboard, LogOut, Mail, PenSquare, Tv } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdminAuth } from "@/hooks/use-admin-auth";
 import { Logo } from "@/components/site/Logo";
@@ -20,6 +20,7 @@ const LINKS = [
   { to: "/admin/emissions", label: "Émissions", Icon: Tv },
   { to: "/admin/messages", label: "Messages", Icon: Mail },
   { to: "/admin/contenu", label: "Contenu", Icon: PenSquare },
+  { to: "/admin/coordonnees", label: "Coordonnées & réseaux", Icon: Contact },
 ] as const;
 
 function Login() {

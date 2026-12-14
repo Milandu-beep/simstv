@@ -12,11 +12,20 @@ export type Emission = Tables<"emissions">;
 // Valeurs par défaut. Les vraies valeurs se règlent dans Admin > Contenu (table site_content).
 export const SOCIALS = {
   facebook: "",
+  instagram: "",
   tiktok: "",
   youtube: "",
-  instagram: "",
+  x: "",
+  whatsapp_channel: "",
+  telegram: "",
+  linkedin: "",
+  threads: "",
+  snapchat: "",
   email: "simstvofficiel@gmail.com",
+  phone: "",
   whatsapp: "",
+  address: "Matadi, Kongo Central, RDC",
+  hours: "",
 };
 export type SocialKey = keyof typeof SOCIALS;
 

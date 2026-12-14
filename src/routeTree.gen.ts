@@ -20,6 +20,7 @@ import { Route as VideosRouteImport } from './routes/videos'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
 import { Route as AdminContenuRouteImport } from './routes/admin.contenu'
+import { Route as AdminCoordonneesRouteImport } from './routes/admin.coordonnees'
 import { Route as AdminEmissionsRouteImport } from './routes/admin.emissions'
 import { Route as AdminMessagesRouteImport } from './routes/admin.messages'
 import { Route as AdminVideosRouteImport } from './routes/admin.videos'
@@ -80,6 +81,11 @@ const AdminContenuRoute = AdminContenuRouteImport.update({
   path: '/contenu',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminCoordonneesRoute = AdminCoordonneesRouteImport.update({
+  id: '/coordonnees',
+  path: '/coordonnees',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminEmissionsRoute = AdminEmissionsRouteImport.update({
   id: '/emissions',
   path: '/emissions',
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/videos': typeof VideosRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/contenu': typeof AdminContenuRoute
+  '/admin/coordonnees': typeof AdminCoordonneesRoute
   '/admin/emissions': typeof AdminEmissionsRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/videos': typeof AdminVideosRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/videos': typeof VideosRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/contenu': typeof AdminContenuRoute
+  '/admin/coordonnees': typeof AdminCoordonneesRoute
   '/admin/emissions': typeof AdminEmissionsRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/videos': typeof AdminVideosRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/videos': typeof VideosRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/contenu': typeof AdminContenuRoute
+  '/admin/coordonnees': typeof AdminCoordonneesRoute
   '/admin/emissions': typeof AdminEmissionsRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/videos': typeof AdminVideosRoute
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/admin/articles'
     | '/admin/contenu'
+    | '/admin/coordonnees'
     | '/admin/emissions'
     | '/admin/messages'
     | '/admin/videos'
@@ -181,6 +191,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/admin/articles'
     | '/admin/contenu'
+    | '/admin/coordonnees'
     | '/admin/emissions'
     | '/admin/messages'
     | '/admin/videos'
@@ -198,6 +209,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/admin/articles'
     | '/admin/contenu'
+    | '/admin/coordonnees'
     | '/admin/emissions'
     | '/admin/messages'
     | '/admin/videos'
@@ -296,6 +308,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminContenuRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/coordonnees': {
+      id: '/admin/coordonnees'
+      path: '/coordonnees'
+      fullPath: '/admin/coordonnees'
+      preLoaderRoute: typeof AdminCoordonneesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/emissions': {
       id: '/admin/emissions'
       path: '/emissions'
@@ -330,6 +349,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminArticlesRoute: typeof AdminArticlesRoute
   AdminContenuRoute: typeof AdminContenuRoute
+  AdminCoordonneesRoute: typeof AdminCoordonneesRoute
   AdminEmissionsRoute: typeof AdminEmissionsRoute
   AdminMessagesRoute: typeof AdminMessagesRoute
   AdminVideosRoute: typeof AdminVideosRoute
@@ -339,6 +359,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminArticlesRoute: AdminArticlesRoute,
   AdminContenuRoute: AdminContenuRoute,
+  AdminCoordonneesRoute: AdminCoordonneesRoute,
   AdminEmissionsRoute: AdminEmissionsRoute,
   AdminMessagesRoute: AdminMessagesRoute,
   AdminVideosRoute: AdminVideosRoute,
