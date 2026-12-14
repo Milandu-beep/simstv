@@ -23,7 +23,6 @@ const LINKS = [
 ] as const;
 
 function Login() {
-  const [mode, setMode] = useState<"in" | "up">("in");
   const [busy, setBusy] = useState(false);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -31,24 +30,19 @@ function Login() {
     const email = String(fd.get("email") ?? "").trim();
     const password = String(fd.get("password") ?? "");
     setBusy(true);
-    const res = mode === "in"
-      ? await supabase.auth.signInWithPassword({ email, password })
-      : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/admin` } });
+    const res = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
-    if (res.error) { toast.error(mode === "in" ? "Email ou mot de passe incorrect" : res.error.message); return; }
-    if (mode === "up" && !res.data.session) toast.success("Compte créé. Confirmez votre email puis connectez-vous.");
+    if (res.error) toast.error("Email ou mot de passe incorrect");
   }
   return (
     <div className="grid min-h-screen place-items-center bg-background px-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-md border-t-4 border-primary bg-card p-8">
         <Logo className="h-12" />
-        <h1 className="font-display text-2xl font-bold uppercase text-foreground">{mode === "in" ? "Connexion admin" : "Créer un compte"}</h1>
+        <h1 className="font-display text-2xl font-bold uppercase text-foreground">Connexion admin</h1>
         <input name="email" type="email" required placeholder="Email" aria-label="Email" className={inputCls} />
         <input name="password" type="password" required minLength={8} placeholder="Mot de passe" aria-label="Mot de passe" className={inputCls} />
-        <button disabled={busy} className={`${btnPrimary} w-full`}>{mode === "in" ? "Se connecter" : "Créer le compte"}</button>
-        <button type="button" onClick={() => setMode(mode === "in" ? "up" : "in")} className="w-full text-center text-xs text-muted-foreground hover:text-foreground">
-          {mode === "in" ? "Première installation ? Créer le compte admin" : "J'ai déjà un compte"}
-        </button>
+        <button disabled={busy} className={`${btnPrimary} w-full`}>Se connecter</button>
+        <p className="text-center text-xs text-muted-foreground">Accès réservé à l'équipe SIM'S TV. Contactez l'administrateur pour obtenir un compte.</p>
       </form>
     </div>
   );
