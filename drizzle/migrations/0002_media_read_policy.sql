@@ -1,0 +1,1 @@
+create policy "Admin read media" on storage.objects for select to authenticated using (bucket_id = 'media' and (select public.has_role((select auth.uid()), 'admin')));

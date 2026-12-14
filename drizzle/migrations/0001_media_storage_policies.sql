@@ -1,0 +1,3 @@
+create policy "Admin upload media" on storage.objects for insert to authenticated with check (bucket_id = 'media' and (select public.has_role((select auth.uid()), 'admin')));
+create policy "Admin update media" on storage.objects for update to authenticated using (bucket_id = 'media' and (select public.has_role((select auth.uid()), 'admin')));
+create policy "Admin delete media" on storage.objects for delete to authenticated using (bucket_id = 'media' and (select public.has_role((select auth.uid()), 'admin')));
