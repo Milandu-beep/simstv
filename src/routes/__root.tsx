@@ -17,6 +17,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { jsonLd, organizationLd } from "@/lib/seo";
+import { siteContentQuery } from "@/lib/content";
 import { themeInitScript } from "@/components/site/ThemeToggle";
 
 function NotFoundComponent() {
@@ -110,6 +111,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" },
     ],
   }),
+  loader: async ({ context }) => {
+    // Logo et coordonnées disponibles dès le premier affichage ; une erreur ne bloque pas la page.
+    try { await context.queryClient.ensureQueryData(siteContentQuery()); } catch { /* valeurs par défaut */ }
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

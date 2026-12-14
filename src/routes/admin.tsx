@@ -21,7 +21,7 @@ const LINKS = [
   { to: "/admin/emissions", label: "Émissions", Icon: Tv },
   { to: "/admin/messages", label: "Messages", Icon: Mail },
   { to: "/admin/contenu", label: "Contenu", Icon: PenSquare },
-  { to: "/admin/coordonnees", label: "Coordonnées & réseaux", Icon: Contact },
+  { to: "/admin/coordonnees", label: "Identité & coordonnées", Icon: Contact },
 ] as const;
 
 function Login() {

@@ -2,11 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Check, ExternalLink, Pencil, Trash2, X } from "lucide-react";
+import { Check, ExternalLink, Pencil, RotateCcw, Trash2, Upload, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { siteContentQuery, type SocialKey } from "@/lib/content";
 import { AdminTitle, btnGhost, btnPrimary, inputCls } from "@/components/admin/ui";
 import { CONTACT_FIELDS, NETWORKS } from "@/components/site/Social";
+import { DEFAULT_LOGO_DARK_BG, DEFAULT_LOGO_LIGHT_BG } from "@/components/site/Logo";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/admin/coordonnees")({ component: AdminCoordonnees });
@@ -108,6 +109,51 @@ function NetworkDialog({ net, value, onClose }: { net: (typeof NETWORKS)[number]
   );
 }
 
+function LogoSlot({ k, title, hint, dark, value, fallback }: { k: SocialKey | "logo_dark_bg" | "logo_light_bg"; title: string; hint: string; dark: boolean; value: string; fallback: string }) {
+  const save = useSaveKey();
+  const [busy, setBusy] = useState(false);
+
+  async function onFile(f: File | undefined) {
+    if (!f) return;
+    if (!/^image\/(png|svg\+xml|webp|jpeg)$/.test(f.type)) { toast.error("Format accepté : PNG, SVG, WebP ou JPG"); return; }
+    if (f.size > 2 * 1024 * 1024) { toast.error("Logo trop lourd (2 Mo max)"); return; }
+    setBusy(true);
+    const path = `logo/${k}-${Date.now()}.${f.name.split(".").pop()?.toLowerCase() || "png"}`;
+    const up = await supabase.storage.from("media").upload(path, f, { contentType: f.type, cacheControl: "31536000" });
+    if (up.error) { setBusy(false); toast.error("Échec de l'envoi"); return; }
+    const { data } = supabase.storage.from("media").getPublicUrl(path);
+    const ok = await save(k as SocialKey, data.publicUrl);
+    setBusy(false);
+    if (ok) toast.success("Logo mis à jour sur le site");
+  }
+
+  async function reset() {
+    setBusy(true);
+    const ok = await save(k as SocialKey, "");
+    setBusy(false);
+    if (ok) toast.success("Logo d'origine rétabli");
+  }
+
+  return (
+    <div className="space-y-3">
+      <div>
+        <p className="font-semibold text-foreground">{title}</p>
+        <p className="text-sm text-muted-foreground">{hint}</p>
+      </div>
+      <div className={`grid h-32 place-items-center rounded-lg border border-border p-4 ${dark ? "bg-[#0A0A0A]" : "bg-white"}`}>
+        <img src={value || fallback} alt="" className="max-h-20 max-w-full object-contain" />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <label className={`${btnPrimary} cursor-pointer ${busy ? "pointer-events-none opacity-60" : ""}`}>
+          <Upload className="size-4" />{busy ? "Envoi…" : "Envoyer un logo"}
+          <input type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg" className="sr-only" disabled={busy} onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} />
+        </label>
+        {value && <button type="button" disabled={busy} onClick={() => void reset()} className={btnGhost}><RotateCcw className="size-4" />Logo d'origine</button>}
+      </div>
+    </div>
+  );
+}
+
 function AdminCoordonnees() {
   const { data, isLoading } = useQuery(siteContentQuery());
   const [open, setOpen] = useState<SocialKey | null>(null);
@@ -118,8 +164,17 @@ function AdminCoordonnees() {
 
   return (
     <>
-      <AdminTitle action={<a href="/contact" target="_blank" rel="noreferrer" className={btnGhost}><ExternalLink className="size-4" />Voir sur le site</a>}>Coordonnées & réseaux</AdminTitle>
+      <AdminTitle action={<a href="/contact" target="_blank" rel="noreferrer" className={btnGhost}><ExternalLink className="size-4" />Voir sur le site</a>}>Identité & coordonnées</AdminTitle>
       <div className="max-w-5xl space-y-6">
+        <section className={card}>
+          <h2 className="font-display text-xl font-bold text-foreground">Logo du site</h2>
+          <p className="text-sm text-muted-foreground">Affiché dans l'en-tête, le pied de page et l'admin. Préférez un PNG ou SVG à fond transparent, 2 Mo maximum.</p>
+          <div className="mt-5 grid gap-6 md:grid-cols-2">
+            <LogoSlot k="logo_dark_bg" title="Logo pour le mode sombre" hint="Version claire (texte blanc), posée sur fond noir." dark value={vals["logo_dark_bg"] ?? ""} fallback={DEFAULT_LOGO_DARK_BG} />
+            <LogoSlot k="logo_light_bg" title="Logo pour le mode clair" hint="Version foncée (texte noir), posée sur fond blanc. Facultatif." dark={false} value={vals["logo_light_bg"] ?? ""} fallback={vals["logo_dark_bg"] || DEFAULT_LOGO_LIGHT_BG} />
+          </div>
+        </section>
+
         <section className={card}>
           <h2 className="font-display text-xl font-bold text-foreground">Coordonnées</h2>
           <p className="text-sm text-muted-foreground">Affichées sur la page Contact et en bas de chaque page. Un champ vide n'est pas affiché.</p>
