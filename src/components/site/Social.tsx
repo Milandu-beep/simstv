@@ -16,13 +16,13 @@ function TikTok({ className, style }: { className?: string; style?: React.CSSPro
 export const NETWORKS: { key: SocialKey; name: string; Icon: IconType; color: string; placeholder: string }[] = [
   { key: "facebook", name: "Facebook", Icon: Facebook, color: "#1877F2", placeholder: "https://www.facebook.com/..." },
   { key: "instagram", name: "Instagram", Icon: Instagram, color: "#E4405F", placeholder: "https://www.instagram.com/..." },
-  { key: "tiktok", name: "TikTok", Icon: TikTok, color: "#FFFFFF", placeholder: "https://www.tiktok.com/@..." },
+  { key: "tiktok", name: "TikTok", Icon: TikTok, color: "var(--foreground)", placeholder: "https://www.tiktok.com/@..." },
   { key: "youtube", name: "YouTube", Icon: Youtube, color: "#FF0000", placeholder: "https://www.youtube.com/@..." },
-  { key: "x", name: "X (Twitter)", Icon: Twitter, color: "#FFFFFF", placeholder: "https://x.com/..." },
+  { key: "x", name: "X (Twitter)", Icon: Twitter, color: "var(--foreground)", placeholder: "https://x.com/..." },
   { key: "whatsapp_channel", name: "Chaîne WhatsApp", Icon: MessageCircle, color: "#25D366", placeholder: "https://whatsapp.com/channel/..." },
   { key: "telegram", name: "Telegram", Icon: Send, color: "#26A5E4", placeholder: "https://t.me/..." },
   { key: "linkedin", name: "LinkedIn", Icon: Linkedin, color: "#0A66C2", placeholder: "https://www.linkedin.com/company/..." },
-  { key: "threads", name: "Threads", Icon: AtSign, color: "#FFFFFF", placeholder: "https://www.threads.net/@..." },
+  { key: "threads", name: "Threads", Icon: AtSign, color: "var(--foreground)", placeholder: "https://www.threads.net/@..." },
   { key: "snapchat", name: "Snapchat", Icon: Ghost, color: "#FFFC00", placeholder: "https://www.snapchat.com/add/..." },
 ];
 

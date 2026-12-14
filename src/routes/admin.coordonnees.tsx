@@ -137,7 +137,7 @@ function AdminCoordonnees() {
               return (
                 <button key={n.key} type="button" onClick={() => setOpen(n.key)}
                   className={`relative flex items-center gap-3 rounded-xl border p-3 text-left transition-colors hover:border-primary ${on ? "border-border bg-background" : "border-border/60 bg-background/40"}`}>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-lg" style={{ backgroundColor: on ? `${n.color}22` : "transparent" }}>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-lg" style={{ backgroundColor: on ? `color-mix(in oklch, ${n.color} 14%, transparent)` : "transparent" }}>
                     <n.Icon className="size-6" style={{ color: on ? n.color : undefined }} />
                   </span>
                   <span className="min-w-0">

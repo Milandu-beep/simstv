@@ -38,8 +38,8 @@ function Index() {
             <div className="absolute inset-0 bg-scrim" />
             <div className="absolute inset-x-0 bottom-0 space-y-3 p-5 md:p-8">
               <CategoryBadge>À la Une – Kongo Central</CategoryBadge>
-              <h1 className="font-display text-3xl font-bold leading-tight text-foreground md:text-5xl">{hero.title}</h1>
-              <p className="max-w-2xl text-muted-foreground md:text-lg">{hero.excerpt}</p>
+              <h1 className="font-display text-3xl font-bold leading-tight text-white md:text-5xl">{hero.title}</h1>
+              <p className="max-w-2xl text-white/80 md:text-lg">{hero.excerpt}</p>
               <span className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-bold uppercase text-primary-foreground">
                 Lire l'article <ArrowRight className="size-4" />
               </span>

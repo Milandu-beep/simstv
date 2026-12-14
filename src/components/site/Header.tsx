@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, Play, X } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const NAV = [
   { to: "/", label: "Accueil" },
@@ -28,6 +29,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link to="/videos" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-bold uppercase text-primary-foreground transition-opacity hover:opacity-90">
             <Play className="size-4 fill-current" /> Regarder
           </Link>

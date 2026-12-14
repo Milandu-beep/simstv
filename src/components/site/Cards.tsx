@@ -35,7 +35,7 @@ export function VideoThumb({ v }: { v: Video }) {
         <span className="absolute inset-0 grid place-items-center">
           <span className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform group-hover:scale-110"><Play className="ml-1 size-6 fill-current" /></span>
         </span>
-        {v.duration && <span className="absolute bottom-2 right-2 bg-header px-1.5 py-0.5 text-xs text-foreground">{v.duration}</span>}
+        {v.duration && <span className="absolute bottom-2 right-2 bg-black/80 px-1.5 py-0.5 text-xs text-white">{v.duration}</span>}
       </div>
       <p className="mt-2 text-xs font-bold uppercase text-primary">{v.category}</p>
       <h3 className="font-display text-lg font-semibold text-foreground">{v.title}</h3>

@@ -5,6 +5,7 @@ import { Contact, FileText, Film, LayoutDashboard, LogOut, Mail, PenSquare, Tv }
 import { supabase } from "@/integrations/supabase/client";
 import { useAdminAuth } from "@/hooks/use-admin-auth";
 import { Logo } from "@/components/site/Logo";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { btnPrimary, inputCls } from "@/components/admin/ui";
 
 export const Route = createFileRoute("/admin")({
@@ -63,7 +64,7 @@ function AdminLayout() {
   return (
     <div className="min-h-screen bg-background md:grid md:grid-cols-[240px_minmax(0,1fr)]">
       <aside className="border-b border-border bg-header md:min-h-screen md:border-b-0 md:border-r">
-        <div className="flex items-center justify-between p-4"><Logo className="h-9" /><span className="text-xs font-bold uppercase text-primary">Admin</span></div>
+        <div className="flex items-center justify-between p-4"><Logo className="h-9" /><span className="flex items-center gap-1"><span className="text-xs font-bold uppercase text-primary">Admin</span><ThemeToggle /></span></div>
         <nav className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-col md:overflow-visible">
           {LINKS.map(({ to, label, Icon }) => (
             <Link key={to} to={to} activeOptions={{ exact: to === "/admin" }} className="flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground">
