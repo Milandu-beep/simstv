@@ -5,26 +5,39 @@ import { ArrowLeft, Facebook, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { articleQuery } from "@/lib/content";
 import { CategoryBadge, fmtDate } from "@/components/site/Cards";
+import { DEFAULT_IMAGE, SITE_NAME, SITE_URL, absoluteUrl, jsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/article/$slug")({
   loader: async ({ context, params }) => {
     const a = await context.queryClient.ensureQueryData(articleQuery(params.slug));
     if (!a) throw notFound();
-    return { title: a.title, excerpt: a.excerpt, image: a.image_url };
+    return { title: a.title, excerpt: a.excerpt, image: a.image_url, publishedAt: a.published_at, section: a.categories?.name ?? null };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} | SIM'S TV` },
-          { name: "description", content: loaderData.excerpt },
-          { property: "og:title", content: loaderData.title },
-          { property: "og:description", content: loaderData.excerpt },
-          { property: "og:type", content: "article" },
-          { name: "twitter:card", content: "summary_large_image" },
-          ...(loaderData.image?.startsWith("https://") ? [{ property: "og:image", content: loaderData.image }, { name: "twitter:image", content: loaderData.image }] : []),
-        ]
-      : [{ title: "Article | SIM'S TV" }, { name: "robots", content: "noindex" }],
-  }),
+  head: ({ loaderData, params }) => {
+    if (!loaderData) return { meta: [{ title: "Article | SIM'S TV" }, { name: "robots", content: "noindex" }] };
+    const path = `/article/${params.slug}`;
+    const h = pageHead(loaderData.title, loaderData.excerpt, path, { image: loaderData.image, type: "article" });
+    return {
+      meta: [
+        ...h.meta,
+        { property: "article:published_time", content: loaderData.publishedAt },
+        ...(loaderData.section ? [{ property: "article:section", content: loaderData.section }] : []),
+      ],
+      links: h.links,
+      scripts: [jsonLd({
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        headline: loaderData.title,
+        description: loaderData.excerpt,
+        image: [loaderData.image ? absoluteUrl(loaderData.image) : DEFAULT_IMAGE],
+        datePublished: loaderData.publishedAt,
+        mainEntityOfPage: absoluteUrl(path),
+        ...(loaderData.section ? { articleSection: loaderData.section } : {}),
+        author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+        publisher: { "@type": "NewsMediaOrganization", name: SITE_NAME, logo: { "@type": "ImageObject", url: DEFAULT_IMAGE } },
+      })],
+    };
+  },
   component: ArticlePage,
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-4 py-24 text-center">

@@ -3,10 +3,10 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Clock, User } from "lucide-react";
 import { emissionsQuery } from "@/lib/content";
 import { PageHeader } from "@/components/site/Cards";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/emissions")({
-  head: () => ({ meta: pageMeta("Nos Émissions", "JT 20H, Débat du Jour, Culture & Voix : le programme de SIM'S TV.") }),
+  head: () => pageHead("Nos Émissions", "JT 20H, Débat du Jour, Culture & Voix : le programme de SIM'S TV.", "/emissions"),
   loader: ({ context }) => context.queryClient.ensureQueryData(emissionsQuery()),
   component: Emissions,
 });

@@ -16,6 +16,8 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CultureRouteImport } from './routes/culture'
 import { Route as EmissionsRouteImport } from './routes/emissions'
 import { Route as PresentationRouteImport } from './routes/presentation'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
@@ -59,6 +61,16 @@ const EmissionsRoute = EmissionsRouteImport.update({
 const PresentationRoute = PresentationRouteImport.update({
   id: '/presentation',
   path: '/presentation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VideosRoute = VideosRouteImport.update({
@@ -115,6 +127,8 @@ export interface FileRoutesByFullPath {
   '/culture': typeof CultureRoute
   '/emissions': typeof EmissionsRoute
   '/presentation': typeof PresentationRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/videos': typeof VideosRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/contenu': typeof AdminContenuRoute
@@ -132,6 +146,8 @@ export interface FileRoutesByTo {
   '/culture': typeof CultureRoute
   '/emissions': typeof EmissionsRoute
   '/presentation': typeof PresentationRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/videos': typeof VideosRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/contenu': typeof AdminContenuRoute
@@ -151,6 +167,8 @@ export interface FileRoutesById {
   '/culture': typeof CultureRoute
   '/emissions': typeof EmissionsRoute
   '/presentation': typeof PresentationRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/videos': typeof VideosRoute
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/contenu': typeof AdminContenuRoute
@@ -171,6 +189,8 @@ export interface FileRouteTypes {
     | '/culture'
     | '/emissions'
     | '/presentation'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/videos'
     | '/admin/articles'
     | '/admin/contenu'
@@ -188,6 +208,8 @@ export interface FileRouteTypes {
     | '/culture'
     | '/emissions'
     | '/presentation'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/videos'
     | '/admin/articles'
     | '/admin/contenu'
@@ -206,6 +228,8 @@ export interface FileRouteTypes {
     | '/culture'
     | '/emissions'
     | '/presentation'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/videos'
     | '/admin/articles'
     | '/admin/contenu'
@@ -225,6 +249,8 @@ export interface RootRouteChildren {
   CultureRoute: typeof CultureRoute
   EmissionsRoute: typeof EmissionsRoute
   PresentationRoute: typeof PresentationRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VideosRoute: typeof VideosRoute
   ArticleSlugRoute: typeof ArticleSlugRoute
 }
@@ -278,6 +304,20 @@ declare module '@tanstack/react-router' {
       path: '/presentation'
       fullPath: '/presentation'
       preLoaderRoute: typeof PresentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/videos': {
@@ -376,6 +416,8 @@ const rootRouteChildren: RootRouteChildren = {
   CultureRoute: CultureRoute,
   EmissionsRoute: EmissionsRoute,
   PresentationRoute: PresentationRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   VideosRoute: VideosRoute,
   ArticleSlugRoute: ArticleSlugRoute,
 }

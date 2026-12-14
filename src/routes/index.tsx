@@ -4,17 +4,12 @@ import { ArrowRight, Radio } from "lucide-react";
 import { articlesQuery, emissionsQuery, videosQuery } from "@/lib/content";
 import { ArticleCard, CategoryBadge, EmissionCard, SectionTitle, VideoThumb, fmtDate } from "@/components/site/Cards";
 import { SocialIcons } from "@/components/site/Social";
+import { SITE_NAME, SITE_URL, jsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "SIM'S TV – La chaîne du Kongo Central" },
-      { name: "description", content: "Toute l'actualité du Kongo Central, de la RDC et du monde, la culture congolaise, nos vidéos et émissions." },
-      { property: "og:title", content: "SIM'S TV – La chaîne du Kongo Central" },
-      { property: "og:description", content: "Actualités, culture, vidéos et émissions depuis Matadi." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+    ...pageHead("SIM'S TV – La chaîne du Kongo Central", "Toute l'actualité du Kongo Central, de la RDC et du monde, la culture congolaise, nos vidéos et émissions.", "/", { fullTitle: true }),
+    scripts: [jsonLd({ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL, inLanguage: "fr" })],
   }),
   loader: ({ context }) =>
     Promise.all([

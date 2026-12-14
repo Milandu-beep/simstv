@@ -6,13 +6,13 @@ import { z } from "zod";
 import { videosQuery } from "@/lib/content";
 import { youtubeId, youtubeThumb } from "@/lib/youtube";
 import { PageHeader } from "@/components/site/Cards";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 const CATS = ["Reportages", "JT 20H", "Interviews"];
 
 export const Route = createFileRoute("/videos")({
   validateSearch: z.object({ cat: z.string().optional() }),
-  head: () => ({ meta: pageMeta("Vidéos & Reportages", "Reportages, JT 20H et interviews de SIM'S TV.") }),
+  head: () => pageHead("Vidéos & Reportages", "Reportages, JT 20H et interviews de SIM'S TV.", "/videos"),
   loader: ({ context }) => context.queryClient.ensureQueryData(videosQuery()),
   component: Videos,
 });

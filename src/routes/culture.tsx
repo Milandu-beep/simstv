@@ -4,11 +4,11 @@ import { z } from "zod";
 import { articlesQuery, categoriesQuery } from "@/lib/content";
 import { PageHeader } from "@/components/site/Cards";
 import { ArticleList } from "@/components/site/ArticleList";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/culture")({
   validateSearch: z.object({ cat: z.string().optional() }),
-  head: () => ({ meta: pageMeta("Culture & Divertissement", "Musique, artistes, événements et culture congolaise.") }),
+  head: () => pageHead("Culture & Divertissement", "Musique, artistes, événements et culture congolaise.", "/culture"),
   loaderDeps: ({ search }) => ({ cat: search.cat }),
   loader: ({ context, deps }) =>
     Promise.all([

@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { siteContentQuery } from "@/lib/content";
 import { PageHeader } from "@/components/site/Cards";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/presentation")({
-  head: () => ({ meta: pageMeta("Présentation", "L'histoire, la mission et la vision de SIM'S TV, chaîne du Kongo Central.") }),
+  head: () => pageHead("Présentation", "L'histoire, la mission et la vision de SIM'S TV, chaîne du Kongo Central.", "/presentation"),
   loader: ({ context }) => context.queryClient.ensureQueryData(siteContentQuery()),
   component: Presentation,
 });

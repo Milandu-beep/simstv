@@ -5,10 +5,10 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/site/Cards";
 import { ContactList, SocialIcons } from "@/components/site/Social";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: pageMeta("Contact", "Contactez la rédaction de SIM'S TV à Matadi, Kongo Central.") }),
+  head: () => pageHead("Contact", "Contactez la rédaction de SIM'S TV à Matadi, Kongo Central.", "/contact"),
   component: Contact,
 });
 
