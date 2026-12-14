@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 
@@ -9,14 +9,16 @@ export type Article = Tables<"articles"> & {
 export type Video = Tables<"videos">;
 export type Emission = Tables<"emissions">;
 
+// Valeurs par défaut. Les vraies valeurs se règlent dans Admin > Contenu (table site_content).
 export const SOCIALS = {
-  facebook: "https://www.facebook.com/simstv",
-  tiktok: "https://www.tiktok.com/@simstv",
-  youtube: "https://www.youtube.com/@simstv",
-  instagram: "https://www.instagram.com/simstv",
+  facebook: "",
+  tiktok: "",
+  youtube: "",
+  instagram: "",
   email: "simstvofficiel@gmail.com",
-  whatsapp: "+243 000 000 000",
+  whatsapp: "",
 };
+export type SocialKey = keyof typeof SOCIALS;
 
 export const articlesQuery = (section?: string, cat?: string) =>
   queryOptions({
@@ -105,4 +107,15 @@ export function slugify(s: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
+}
+
+/** Liens sociaux et coordonnées : valeur saisie dans l'admin, sinon valeur par défaut. */
+export function useSocials(): Record<SocialKey, string> {
+  const { data } = useQuery(siteContentQuery());
+  const out = { ...SOCIALS };
+  for (const k of Object.keys(SOCIALS) as SocialKey[]) {
+    const v = data?.[k]?.trim();
+    if (v) out[k] = v;
+  }
+  return out;
 }

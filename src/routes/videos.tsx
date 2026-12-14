@@ -48,7 +48,7 @@ function Videos() {
         {list.length === 0 ? <p className="py-16 text-center text-muted-foreground">Aucune vidéo pour le moment.</p> : (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((v) => (
-              <div key={v.id}>
+              <div key={v.id} id={`video-${v.id}`} className="scroll-mt-24">
                 <Player url={v.youtube_url} title={v.title} />
                 <p className="mt-3 text-xs font-bold uppercase text-primary">{v.category}</p>
                 <h2 className="font-display text-lg font-semibold text-foreground">{v.title}</h2>

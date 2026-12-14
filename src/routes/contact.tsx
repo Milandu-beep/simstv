@@ -4,7 +4,7 @@ import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
-import { SOCIALS } from "@/lib/content";
+import { useSocials } from "@/lib/content";
 import { PageHeader } from "@/components/site/Cards";
 import { SocialIcons } from "@/components/site/Social";
 import { pageMeta } from "@/lib/seo";
@@ -23,6 +23,7 @@ const schema = z.object({
 const field = "w-full rounded-md border border-input bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-hidden";
 
 function Contact() {
+  const socials = useSocials();
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -58,8 +59,8 @@ function Contact() {
           </form>
         )}
         <aside className="space-y-5 rounded-md bg-card p-6">
-          <p className="flex items-center gap-3 text-foreground"><Mail className="size-5 text-primary" /><a href={`mailto:${SOCIALS.email}`}>{SOCIALS.email}</a></p>
-          <p className="flex items-center gap-3 text-foreground"><MessageCircle className="size-5 text-primary" />{SOCIALS.whatsapp}</p>
+          <p className="flex items-center gap-3 text-foreground"><Mail className="size-5 text-primary" /><a href={`mailto:${socials.email}`}>{socials.email}</a></p>
+          {socials.whatsapp && <p className="flex items-center gap-3 text-foreground"><MessageCircle className="size-5 text-primary" />{socials.whatsapp}</p>}
           <p className="flex items-center gap-3 text-foreground"><MapPin className="size-5 text-primary" />Matadi, Kongo Central, RDC</p>
           <SocialIcons />
         </aside>

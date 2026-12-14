@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin } from "lucide-react";
-import { SOCIALS } from "@/lib/content";
+import { useSocials } from "@/lib/content";
 import { NAV } from "./Header";
 import { Logo } from "./Logo";
 import { SocialIcons } from "./Social";
 
 export function Footer() {
+  const socials = useSocials();
   return (
     <footer className="mt-16 border-t-4 border-primary bg-header">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-3">
@@ -20,7 +21,7 @@ export function Footer() {
           ))}
         </nav>
         <div className="space-y-3 text-sm text-muted-foreground">
-          <a href={`mailto:${SOCIALS.email}`} className="flex items-center gap-2 hover:text-foreground"><Mail className="size-4 text-primary" />{SOCIALS.email}</a>
+          <a href={`mailto:${socials.email}`} className="flex items-center gap-2 hover:text-foreground"><Mail className="size-4 text-primary" />{socials.email}</a>
           <p className="flex items-center gap-2"><MapPin className="size-4 text-primary" />Matadi, Kongo Central, RDC</p>
         </div>
       </div>

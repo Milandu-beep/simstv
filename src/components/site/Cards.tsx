@@ -29,7 +29,7 @@ export function ArticleCard({ a }: { a: Article }) {
 
 export function VideoThumb({ v }: { v: Video }) {
   return (
-    <Link to="/videos" className="group block">
+    <Link to="/videos" hash={`video-${v.id}`} className="group block">
       <div className="relative aspect-video overflow-hidden rounded-md bg-muted">
         <img src={youtubeThumb(v.youtube_url)} alt="" loading="lazy" className="size-full object-cover opacity-80 transition-opacity group-hover:opacity-100" />
         <span className="absolute inset-0 grid place-items-center">

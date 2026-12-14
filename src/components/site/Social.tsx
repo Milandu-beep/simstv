@@ -1,5 +1,5 @@
 import { Facebook, Instagram, Youtube } from "lucide-react";
-import { SOCIALS } from "@/lib/content";
+import { useSocials } from "@/lib/content";
 
 function TikTok({ className }: { className?: string }) {
   return (
@@ -9,14 +9,17 @@ function TikTok({ className }: { className?: string }) {
   );
 }
 
-export const socialLinks = [
-  { name: "Facebook", href: SOCIALS.facebook, Icon: Facebook },
-  { name: "TikTok", href: SOCIALS.tiktok, Icon: TikTok },
-  { name: "YouTube", href: SOCIALS.youtube, Icon: Youtube },
-  { name: "Instagram", href: SOCIALS.instagram, Icon: Instagram },
-];
+const NETWORKS = [
+  { name: "Facebook", key: "facebook", Icon: Facebook },
+  { name: "TikTok", key: "tiktok", Icon: TikTok },
+  { name: "YouTube", key: "youtube", Icon: Youtube },
+  { name: "Instagram", key: "instagram", Icon: Instagram },
+] as const;
 
 export function SocialIcons() {
+  const socials = useSocials();
+  const socialLinks = NETWORKS.map((n) => ({ ...n, href: socials[n.key] })).filter((n) => n.href);
+  if (socialLinks.length === 0) return null;
   return (
     <div className="flex gap-3">
       {socialLinks.map(({ name, href, Icon }) => (

@@ -6,6 +6,8 @@ export function pageMeta(title: string, description: string) {
     { property: "og:title", content: t },
     { property: "og:description", content: description },
     { property: "og:type", content: "website" },
+    { property: "og:image", content: "/logo-simstv.png" },
+    { property: "og:site_name", content: "SIM'S TV" },
     { name: "twitter:card", content: "summary_large_image" },
   ];
 }
