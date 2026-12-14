@@ -22,7 +22,7 @@ function AdminContent() {
     const rows = KEYS.map(([k]) => ({ key: k, value: (vals[k] ?? "").slice(0, 10000), updated_at: new Date().toISOString() }));
     const { error } = await supabase.from("site_content").upsert(rows);
     setBusy(false);
-    if (error) return toast.error("Enregistrement impossible");
+    if (error) { toast.error("Enregistrement impossible"); return; }
     toast.success("Contenu mis à jour");
     void qc.invalidateQueries({ queryKey: ["site_content"] });
   }

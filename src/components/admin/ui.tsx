@@ -19,14 +19,14 @@ export function ImageUpload({ value, onChange }: { value: string; onChange: (url
   const [busy, setBusy] = useState(false);
   async function onFile(f: File | undefined) {
     if (!f) return;
-    if (f.size > 10 * 1024 * 1024) return toast.error("Image trop lourde (10 Mo max)");
+    if (f.size > 10 * 1024 * 1024) { toast.error("Image trop lourde (10 Mo max)"); return; }
     setBusy(true);
     const path = `${Date.now()}-${f.name.replace(/[^a-zA-Z0-9.]/g, "_")}`;
     const up = await supabase.storage.from("media").upload(path, f, { contentType: f.type });
-    if (up.error) { setBusy(false); return toast.error("Échec de l'envoi"); }
+    if (up.error) { setBusy(false); { toast.error("Échec de l'envoi"); return; } }
     const { data, error } = await supabase.storage.from("media").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
     setBusy(false);
-    if (error) return toast.error("Lien d'image indisponible");
+    if (error) { toast.error("Lien d'image indisponible"); return; }
     onChange(data.signedUrl);
   }
   return (

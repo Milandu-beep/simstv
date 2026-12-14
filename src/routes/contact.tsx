@@ -30,11 +30,11 @@ function Contact() {
     e.preventDefault();
     const form = e.currentTarget;
     const parsed = schema.safeParse(Object.fromEntries(new FormData(form)));
-    if (!parsed.success) return toast.error(parsed.error.issues[0]?.message ?? "Formulaire invalide");
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Formulaire invalide"); return; }
     setSending(true);
     const { error } = await supabase.from("messages_contact").insert(parsed.data);
     setSending(false);
-    if (error) return toast.error("Envoi impossible, réessayez.");
+    if (error) { toast.error("Envoi impossible, réessayez."); return; }
     form.reset();
     setSent(true);
   }

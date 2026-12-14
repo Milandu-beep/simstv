@@ -35,7 +35,7 @@ function Login() {
       ? await supabase.auth.signInWithPassword({ email, password })
       : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/admin` } });
     setBusy(false);
-    if (res.error) return toast.error(mode === "in" ? "Email ou mot de passe incorrect" : res.error.message);
+    if (res.error) { toast.error(mode === "in" ? "Email ou mot de passe incorrect" : res.error.message); return; }
     if (mode === "up" && !res.data.session) toast.success("Compte créé. Confirmez votre email puis connectez-vous.");
   }
   return (
